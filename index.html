@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APLIKASI KILAT UBAH JADWAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <!-- Judul diperkecil agar lebih proporsional (text-2xl ke text-4xl) -->
+            <h1 class="text-2xl md:text-3xl lg:text-4xl font-black text-blue-600 tracking-tight mb-3 uppercase">
+                Aplikasi Kilat Ubah Jadwal
+            </h1>
+            <!-- Deskripsi -->
+            <p class="text-slate-600 font-medium text-sm md:text-base max-w-xl mx-auto">
+                Sahabat Anda menyusun perubahan jadwal dalam waktu yang cukup singkat
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Sidebar Konfigurasi -->
+            <div class="lg:col-span-4 space-y-6">
+                <div class="glass-card p-6 rounded-2xl shadow-xl">
+                    <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Pengaturan Dasar
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Jam Mulai</label>
+                            <input type="time" id="startTime" value="07:00" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition-all text-base font-medium">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Total Jam Pelajaran</label>
+                            <input type="number" id="totalLessons" value="8" min="1" oninput="initDurations()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none text-base font-medium">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl shadow-xl">
+                    <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        Durasi Tiap Jam (Menit)
+                    </h2>
+                    <div id="durationInputs" class="space-y-2 max-h-60 overflow-y-auto pr-2 custom-scroll">
+                        <!-- Inputs for each lesson duration injected here -->
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-[10px] text-slate-400 font-bold uppercase">Ubah Semua:</span>
+                        <input type="number" id="bulkDuration" placeholder="45" class="w-16 px-2 py-1 text-xs border rounded outline-none focus:ring-1 focus:ring-indigo-400 font-bold" oninput="applyBulkDuration(this.value)">
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl shadow-xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Pengaturan Istirahat</label>
+                        <div class="flex gap-2">
+                            <button onclick="setBreakCount(1)" class="text-[10px] bg-indigo-50 text-indigo-600 px-2 py-1 rounded-lg hover:bg-indigo-100 font-bold transition-all">1x</button>
+                            <button onclick="setBreakCount(2)" class="text-[10px] bg-indigo-50 text-indigo-600 px-2 py-1 rounded-lg hover:bg-indigo-100 font-bold transition-all">2x</button>
+                            <button onclick="addBreak()" class="text-[10px] bg-slate-800 text-white px-2 py-1 rounded-lg hover:bg-slate-700 font-bold transition-all">+</button>
+                        </div>
+                    </div>
+                    <div id="breakList" class="space-y-2 max-h-40 overflow-y-auto pr-2 custom-scroll">
+                        <!-- Break items generated here -->
+                    </div>
+                </div>
+
+                <button onclick="generateSchedule()" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-100 hover:bg-indigo-700 active:scale-95 transition-all text-lg uppercase tracking-wider">
+                    Buat Jadwal
+                </button>
+            </div>
+
+            <!-- Area Hasil -->
+            <div class="lg:col-span-8">
+                <div class="glass-card rounded-2xl shadow-xl min-h-[550px] flex flex-col bg-white overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-white shrink-0 z-10">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-800 uppercase">HASIL JADWAL</h2>
+                            <p class="text-xs text-slate-400 font-medium" id="statsInfo">Siap untuk dibuat</p>
+                        </div>
+                        <button id="copyBtn" onclick="copyToClipboard()" class="bg-slate-50 hover:bg-slate-100 text-slate-600 px-4 py-2 rounded-xl text-sm font-semibold flex items-center transition-all border border-slate-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                            </svg>
+                            Salin Teks
+                        </button>
+                    </div>
+                    
+                    <div id="scheduleContainer" class="p-5 flex-1 overflow-y-auto custom-scroll bg-slate-50/30">
+                        <div class="flex flex-col items-center justify-center text-slate-300 py-32">
+                            <div class="p-4 bg-white rounded-full mb-3 shadow-sm border border-slate-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                </svg>
+                            </div>
+                            <p class="font-bold text-slate-400 text-base uppercase tracking-tight">Tekan tombol "Buat Jadwal"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let breaks = [{ afterLesson: 4, duration: 15 }];
+        let lessonDurations = [];
+
+        function initDurations() {
+            const total = parseInt(document.getElementById('totalLessons').value) || 0;
+            const container = document.getElementById('durationInputs');
+            const prevDurations = [...lessonDurations];
+            lessonDurations = [];
+
+            container.innerHTML = '';
+            for (let i = 1; i <= total; i++) {
+                const val = prevDurations[i-1] || 45;
+                lessonDurations.push(val);
+
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-100';
+                div.innerHTML = `
+                    <span class="text-xs font-bold text-slate-600">JAM KE-${i}</span>
+                    <div class="flex items-center gap-2">
+                        <input type="number" value="${val}" onchange="updateLessonDuration(${i-1}, this.value)" 
+                            class="lesson-dur-input w-16 px-2 py-1 text-sm font-bold text-indigo-600 bg-white border border-slate-200 rounded-lg text-center focus:ring-1 focus:ring-indigo-400 outline-none">
+                        <span class="text-[10px] text-slate-400 font-bold uppercase">Min</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function updateLessonDuration(index, value) {
+            lessonDurations[index] = parseInt(value) || 0;
+        }
+
+        function applyBulkDuration(value) {
+            if (!value) return;
+            const inputs = document.querySelectorAll('.lesson-dur-input');
+            inputs.forEach((input, idx) => {
+                input.value = value;
+                lessonDurations[idx] = parseInt(value);
+            });
+        }
+
+        function setBreakCount(count) {
+            if (count === 1) {
+                breaks = [{ afterLesson: 4, duration: 15 }];
+            } else if (count === 2) {
+                breaks = [
+                    { afterLesson: 3, duration: 15 },
+                    { afterLesson: 6, duration: 15 }
+                ];
+            }
+            renderBreaks();
+        }
+
+        function renderBreaks() {
+            const list = document.getElementById('breakList');
+            list.innerHTML = '';
+            breaks.sort((a, b) => a.afterLesson - b.afterLesson);
+            breaks.forEach((b, index) => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center gap-2 p-2.5 bg-white rounded-xl border border-slate-100 shadow-sm';
+                div.innerHTML = `
+                    <div class="flex-1">
+                        <span class="text-[9px] uppercase font-black text-slate-400 block tracking-wider">Set. Jam</span>
+                        <input type="number" value="${b.afterLesson}" onchange="updateBreak(${index}, 'afterLesson', this.value)" class="w-full bg-transparent font-bold text-slate-700 outline-none text-sm">
+                    </div>
+                    <div class="flex-1 border-l border-slate-100 pl-3">
+                        <span class="text-[9px] uppercase font-black text-slate-400 block tracking-wider">Menit</span>
+                        <input type="number" value="${b.duration}" onchange="updateBreak(${index}, 'duration', this.value)" class="w-full bg-transparent font-bold text-slate-700 outline-none text-sm">
+                    </div>
+                    <button onclick="removeBreak(${index})" class="text-slate-300 hover:text-red-500 p-1">
+                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    </button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function addBreak() {
+            const lastBreak = breaks.length > 0 ? breaks[breaks.length - 1].afterLesson : 0;
+            breaks.push({ afterLesson: lastBreak + 2, duration: 15 });
+            renderBreaks();
+        }
+
+        function updateBreak(index, key, value) {
+            breaks[index][key] = parseInt(value) || 0;
+        }
+
+        function removeBreak(index) {
+            breaks.splice(index, 1);
+            renderBreaks();
+        }
+
+        function formatTime(date) {
+            return date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+        }
+
+        function generateSchedule() {
+            const startTimeInput = document.getElementById('startTime').value;
+            const totalLessons = parseInt(document.getElementById('totalLessons').value);
+            
+            if (!startTimeInput || isNaN(totalLessons)) return;
+
+            const container = document.getElementById('scheduleContainer');
+            const stats = document.getElementById('statsInfo');
+            container.innerHTML = '';
+
+            let currentTime = new Date();
+            const [hours, minutes] = startTimeInput.split(':');
+            currentTime.setHours(parseInt(hours), parseInt(minutes), 0);
+
+            let html = '<div class="space-y-3">';
+            
+            for (let i = 1; i <= totalLessons; i++) {
+                const currentDur = lessonDurations[i-1] || 45;
+                const lessonStart = new Date(currentTime);
+                currentTime.setMinutes(currentTime.getMinutes() + currentDur);
+                const lessonEnd = new Date(currentTime);
+
+                html += `
+                    <div class="flex items-center gap-4 p-4 bg-white border border-slate-200 rounded-2xl shadow-sm hover:border-indigo-200 transition-all">
+                        <div class="bg-indigo-600 text-white font-bold h-12 w-12 rounded-xl flex flex-col items-center justify-center shrink-0 shadow-md">
+                            <span class="text-[9px] font-black opacity-80 leading-none mb-0.5 uppercase">Jam</span>
+                            <span class="text-xl leading-none">${i}</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-base font-extrabold text-slate-800 uppercase">Pelajaran Ke-${i}</h3>
+                            <div class="text-indigo-600 font-bold text-base mt-0.5 tracking-tight">
+                                ${formatTime(lessonStart)} &ndash; ${formatTime(lessonEnd)}
+                            </div>
+                        </div>
+                        <div class="text-[10px] font-black text-indigo-500 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100 uppercase">
+                            ${currentDur} Min
+                        </div>
+                    </div>
+                `;
+
+                const breakFound = breaks.find(b => b.afterLesson === i);
+                if (breakFound) {
+                    const breakStart = new Date(currentTime);
+                    currentTime.setMinutes(currentTime.getMinutes() + breakFound.duration);
+                    const breakEnd = new Date(currentTime);
+
+                    html += `
+                        <div class="flex items-center gap-4 p-4 bg-amber-50/60 border border-amber-200 rounded-2xl border-dashed">
+                            <div class="bg-amber-400 text-white h-12 w-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-black text-amber-700 italic text-[10px] tracking-widest uppercase">Istirahat</h3>
+                                <div class="text-amber-600 font-bold text-base mt-0.5 tracking-tight">
+                                    ${formatTime(breakStart)} &ndash; ${formatTime(breakEnd)}
+                                </div>
+                            </div>
+                            <div class="text-[10px] font-black text-amber-600 border border-amber-200 px-3 py-1.5 rounded-lg uppercase bg-white">
+                                ${breakFound.duration} Min
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+            
+            const finishTime = formatTime(currentTime);
+            stats.innerHTML = `${totalLessons} SESI PELAJARAN &bull; SELESAI PUKUL ${finishTime}`;
+        }
+
+        function copyToClipboard() {
+            const container = document.getElementById('scheduleContainer');
+            if (container.innerText.includes('Tekan tombol')) return;
+
+            let text = "JADWAL PELAJARAN KUSTOM\n\n";
+            const lessonDivs = container.querySelectorAll('.flex-1');
+            const durTags = container.querySelectorAll('.text-\\[10px\\].font-black');
+            
+            lessonDivs.forEach((div, idx) => {
+                const title = div.querySelector('h3').innerText;
+                const time = div.querySelector('div').innerText.replace('–', '-');
+                const dur = durTags[idx] ? `(${durTags[idx].innerText})` : '';
+                text += `${title} ${dur}\nWaktu: ${time}\n\n`;
+            });
+
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const btn = document.getElementById('copyBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="text-green-600 flex items-center font-bold text-sm uppercase">✓ Tersalin!</span>';
+            setTimeout(() => btn.innerHTML = originalText, 2000);
+        }
+
+        initDurations();
+        renderBreaks();
+    </script>
+</body>
+</html>
